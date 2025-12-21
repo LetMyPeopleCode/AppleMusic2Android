@@ -19,7 +19,15 @@ REQUIRED: [Node.js](https://nodejs.org/en), this has only been tested with 18.71
 - Go into the directory it was copied into and run the command `npm install` in the console.
 
 - Open Apple Music. Go to `File -> Library -> Export Library`. If you're feeling like making it easy on yourself, save the resulting file into the same folder as this repository and name it `Library.xml`
-- Make an empty folder `AM2A` in this directory as well. If you want to change the folder name, do so in the .env file as well.
+- Make an empty folder `AM2A` in this directory as well. 
+- Create a .env file in the main repository
+- Add two variables to the .env, for the path to your `Library.xml` and the output folder path for your playlists
+
+e.g.
+```
+LIBRARY_FILE_PATH=Library.xml
+OUTPUT_PATH=./AM2A/
+```
 
 ### Usage
 
