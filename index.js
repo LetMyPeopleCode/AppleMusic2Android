@@ -44,7 +44,7 @@ async function main() {
   // analyze argument - generates a JSON list of playlists
 
   if (args[0] === "analyze") {
-    let lists = await JSON.stringify(playlist_list, null, 4);
+    let lists = JSON.stringify(playlist_list, null, 4);
     fs.writeFileSync("./playlists.json", lists);
     console.log("File analyzed, lists in playlists.json");
     process.exit(1);
@@ -77,14 +77,14 @@ async function main() {
 async function analyze() {
   let pfile = process.env.LIBRARY_FILE_PATH; // get path from .env
   let library = fs.readFileSync(pfile); // read the library file from disk
-  let oo = await parseString(library, async function (err, result) {
+  parseString(library, async function (err, result) {
     if (err) {
       console.log("parsing failed");
       console.dir(err);
       process.exit(1);
     }
     let presongs = result.plist.dict[0].dict[0].dict;
-    songslist = await extractSongs(presongs);
+    songslist = extractSongs(presongs);
     let lists = result.plist.dict[0].array[0].dict;
     playlist_list = await extractListNames(lists);
     playlists = await extractListvals(lists);
